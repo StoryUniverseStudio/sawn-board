@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "sawn-board",
+  "title": "Sawn board",
+  "description": "One adjustable piece of machine-sawn wood for Blender: straight, bent at an angle, curved, or glued up from strips.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/sawn-board",
+  "tags": [
+    "board",
+    "chair",
+    "furniture",
+    "modern",
+    "panel",
+    "wood",
+    "woodwork"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
