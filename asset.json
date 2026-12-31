@@ -1,24 +1,142 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "sawn-board",
   "title": "Sawn board",
   "description": "One adjustable piece of machine-sawn wood for Blender: straight, bent at an angle, curved, or glued up from strips.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/sawn-board",
-  "tags": [
-    "board",
-    "chair",
-    "furniture",
-    "modern",
-    "panel",
-    "wood",
-    "woodwork"
-  ],
+  "tags": ["board", "chair", "furniture", "modern", "panel", "wood", "woodwork"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "straight-board", "name": "Straight board", "offer": {"kind": "node_group", "name": "Sawn board"}, "settings": {"Seed": 1}},
+    {
+      "id": "bent-leg",
+      "name": "Bent leg",
+      "offer": {"kind": "node_group", "name": "Sawn board"},
+      "settings": {"Seed": 2, "Length 1": 0.38, "Bend 1": 0.35, "Length 2": 0.4, "Width": 0.045, "Thickness": 0.03, "Grain angle": 0.17}
+    },
+    {
+      "id": "chair-runner",
+      "name": "Chair runner",
+      "offer": {"kind": "node_group", "name": "Sawn board"},
+      "settings": {"Seed": 3, "Length 1": 0.3, "Bend 1": 0.24, "Length 2": 0.24, "Width": 0.045, "Thickness": 0.03, "Cut 2": 0.35}
+    },
+    {
+      "id": "curved-rail",
+      "name": "Curved rail",
+      "offer": {"kind": "node_group", "name": "Sawn board"},
+      "settings": {"Seed": 4, "Length 1": 0.4, "Width": 0.115, "Thickness": 0.02, "Bow": 0.022}
+    },
+    {
+      "id": "glued-panel",
+      "name": "Glued panel",
+      "offer": {"kind": "node_group", "name": "Sawn board"},
+      "settings": {"Seed": 5, "Length 1": 0.7, "Width": 0.55, "Thickness": 0.019, "Strips": 6, "Point spacing": 2.0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Sawn board",
+        "kind": "node_group",
+        "file": "Sawn board.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Point spacing",
+            "type": "number",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 10.0,
+            "description": "Raise it on big panels to keep files small"
+          },
+          {
+            "name": "Length 1",
+            "type": "number",
+            "unit": "m",
+            "default": 0.45,
+            "min": 0.01,
+            "max": 10.0,
+            "description": "The first straight part, along X"
+          },
+          {
+            "name": "Bend 1",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -1.6,
+            "max": 1.6,
+            "description": "Positive turns towards +Y"
+          },
+          {"name": "Length 2", "type": "number", "unit": "m", "default": 0.0, "min": 0.0, "max": 10.0, "description": "0 for none"},
+          {"name": "Bend 2", "type": "number", "unit": "rad", "default": 0.0, "min": -1.6, "max": 1.6},
+          {"name": "Length 3", "type": "number", "unit": "m", "default": 0.0, "min": 0.0, "max": 10.0, "description": "0 for none"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.045, "min": 0.005, "max": 3.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.022, "min": 0.002, "max": 0.3},
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much narrower it gets towards the far end"
+          },
+          {"name": "Cut 1", "type": "number", "unit": "rad", "default": 0.0, "min": -1.2, "max": 1.2, "description": "Slants the near end"},
+          {"name": "Cut 2", "type": "number", "unit": "rad", "default": 0.0, "min": -1.2, "max": 1.2, "description": "Slants the far end"},
+          {
+            "name": "Bow",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -0.5,
+            "max": 0.5,
+            "description": "Curves it, so its middle moves up this much"
+          },
+          {"name": "Edge radius", "type": "number", "unit": "m", "default": 0.003, "min": 0.0002, "max": 0.03},
+          {"name": "Strips", "type": "integer", "default": 1, "min": 1, "max": 60, "description": "Side by side, glued into one wide board"},
+          {
+            "name": "Grain angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -1.6,
+            "max": 1.6,
+            "description": "The grain runs straight through any bends, as in a real sawn piece"
+          },
+          {
+            "name": "Seed",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 100000,
+            "description": "Different grain and wear for each number"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.2,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {"name": "Knocks", "type": "number", "unit": "factor", "default": 0.15, "min": 0.0, "max": 1.0, "description": "Dents"}
+        ],
+        "slots": ["Wood", "End grain"],
+        "attributes": ["UVMap", "tone", "wear"]
+      },
+      {"name": "Sawn board", "kind": "object", "file": "Sawn board.blend"}
+    ]
   }
 }

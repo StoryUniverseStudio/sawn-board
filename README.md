@@ -13,7 +13,7 @@ One adjustable piece of machine-sawn wood for Blender: straight, bent at an angl
 ## Quick start
 
 1. **For an adjustable one,** open `Sawn board.blend`, or append the **Sawn board** object to your scene. Select it and change the settings in its **Sawn board** modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder materials: **Wood** and **End grain** go with [Varnished oak](https://github.com/StoryUniverseStudio/wood-oak-varnished), or your own.
 
 The origin is the middle of its near end. It runs along X, and its first bend turns in the XY plane. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -39,7 +39,13 @@ For old, rough or hand-made boards, use [Wooden board](https://github.com/StoryU
 | Point spacing | Raise it on big panels to keep files small |
 | Detail | Hero, Standard or Background |
 
-## Ready-made
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "straight-board:Hero"
+```
 
 | Piece | Length | Width × thickness |
 |---|---|---|
@@ -49,19 +55,15 @@ For old, rough or hand-made boards, use [Wooden board](https://github.com/StoryU
 | Curved rail | 40 cm, curved 22 mm | 115 × 20 mm |
 | Glued panel | 70 cm, six strips | 550 × 19 mm |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Where the design comes from
 
-It's a common way to make modern chairs and desks. The ready-made sizes are typical ones, not measured from any piece.
+It's a common way to make modern chairs and desks. The common sizes are typical ones, not measured from any piece.
 
-## Rebuilding it
+## Changing the design
 
-From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -84,4 +86,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
